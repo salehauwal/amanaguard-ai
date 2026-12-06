@@ -1,0 +1,7 @@
+﻿pymupdf
+pikepdf
+langgraph
+google-genai
+pydantic
+streamlit
+python-dotenv
