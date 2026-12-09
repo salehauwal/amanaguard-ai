@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import streamlit as st
 from app.agents.orchestrator import build_amanaguard_graph
+from app.actions.escrow_hold import generate_forensic_pdf_bytes
 
 st.set_page_config(page_title="AmanaGuard AI | Dubai Escrow & BEC Guardian", page_icon="🛡️", layout="wide")
 
@@ -86,6 +87,15 @@ with col2:
 
             st.markdown("#### 📋 Executive Forensic & RERA Compliance Dossier")
             st.info(result["executive_dossier"])
+
+            pdf_report_bytes = generate_forensic_pdf_bytes(result)
+            st.download_button(
+                label="📥 Download Official Forensic Audit Dossier (PDF)",
+                data=pdf_report_bytes,
+                file_name=f"AmanaGuard_Audit_{deal_id}.pdf",
+                mime="application/pdf",
+                use_container_width=True
+            )
 
             st.markdown("#### 🧠 Multi-Agent Execution Trace")
             for step in result["reasoning_trace"]:
